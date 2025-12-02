@@ -1,0 +1,11 @@
+{
+  "name": "Dashboard 1",
+  "layout": {
+    "type": "grid",
+    "columns": 12
+  },
+  "widgets": [],
+  "id": "1764665905412-dijs4lhs3",
+  "createdAt": "2025-12-02T08:58:25.412Z",
+  "updatedAt": "2025-12-02T08:58:25.412Z"
+}

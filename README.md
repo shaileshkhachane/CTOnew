@@ -1,9 +1,10 @@
-# ETL System with Pluggable Connectors
+# Enterprise Data Platform: ETL + BI Platform
 
-A comprehensive ETL (Extract, Transform, Load) system with pluggable connectors, incremental refresh capabilities, and data validation.
+A comprehensive data platform combining ETL (Extract, Transform, Load) capabilities with a full-featured Business Intelligence platform including OLAP engine, query engine, and visualization layer.
 
-## Features
+## 🎯 Features
 
+### ETL System
 - **Pluggable Connectors**: Support for CSV files, PostgreSQL, and REST APIs
 - **Data Validation**: Schema validation, null checks, and uniqueness constraints using Zod
 - **Incremental Refresh**: Watermark-based incremental data loading
@@ -12,6 +13,18 @@ A comprehensive ETL (Extract, Transform, Load) system with pluggable connectors,
 - **Cube Invalidation**: Automatic cache invalidation and rebuild triggers
 - **CLI Interface**: Command-line interface for running ETL pipelines
 
+### BI Platform (NEW! 🚀)
+- **OLAP Engine**: Multi-dimensional analysis with drill-down, slice, dice, and pivot
+- **Query Engine**: SQL, MDX, and Natural Language query support
+- **Visualization**: 10+ chart types, interactive dashboards, pivot tables
+- **Smart Caching**: LRU cache with sub-millisecond query response times
+- **Alerting**: Threshold-based alerts with notifications
+- **Export**: CSV, JSON, HTML, Markdown, Excel formats
+- **Real-time**: WebSocket support for live data updates
+- **REST API**: Comprehensive API for all BI operations
+
+> 📖 **For detailed BI Platform documentation, see [BI_PLATFORM_README.md](./BI_PLATFORM_README.md)**
+
 ## Installation
 
 ```bash
@@ -19,6 +32,8 @@ pnpm install
 ```
 
 ## Quick Start
+
+### ETL Pipeline
 
 1. Build the project:
 ```bash
@@ -34,6 +49,26 @@ pnpm etl:run --cube sales
 ```bash
 pnpm etl:run --cube sales --since 2024-01-20T00:00:00Z
 ```
+
+### BI Platform
+
+1. Start the BI server:
+```bash
+# Development mode (with auto-reload)
+pnpm bi:dev
+
+# Or production mode
+pnpm bi:start
+```
+
+2. Open your browser to http://localhost:3000
+
+3. Run the demo:
+```bash
+pnpm bi:demo
+```
+
+4. Access the API at http://localhost:3000/api
 
 ## Configuration
 

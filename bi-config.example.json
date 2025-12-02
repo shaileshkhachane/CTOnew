@@ -1,0 +1,281 @@
+{
+  "platform": {
+    "name": "Enterprise BI Platform",
+    "version": "1.0.0",
+    "cache": {
+      "ttl": 300,
+      "maxEntries": 1000
+    },
+    "dashboardPath": "./dashboards"
+  },
+  "cubes": [
+    {
+      "name": "sales",
+      "factTable": "fact_sales",
+      "description": "Sales transactions and metrics",
+      "dimensions": [
+        {
+          "name": "region",
+          "field": "region",
+          "dataType": "string",
+          "description": "Geographic region",
+          "sortOrder": "asc"
+        },
+        {
+          "name": "product_category",
+          "field": "product_category",
+          "dataType": "string",
+          "description": "Product category",
+          "hierarchy": ["category", "subcategory", "product"]
+        },
+        {
+          "name": "customer_segment",
+          "field": "customer_segment",
+          "dataType": "string",
+          "description": "Customer segment"
+        },
+        {
+          "name": "sale_date",
+          "field": "sale_date",
+          "dataType": "date",
+          "description": "Date of sale",
+          "hierarchy": ["year", "quarter", "month", "week", "day"]
+        }
+      ],
+      "measures": [
+        {
+          "name": "total_revenue",
+          "field": "amount",
+          "aggregation": "sum",
+          "format": "currency",
+          "description": "Total sales revenue"
+        },
+        {
+          "name": "avg_order_value",
+          "field": "amount",
+          "aggregation": "avg",
+          "format": "currency",
+          "description": "Average order value"
+        },
+        {
+          "name": "total_quantity",
+          "field": "quantity",
+          "aggregation": "sum",
+          "format": "number",
+          "description": "Total units sold"
+        },
+        {
+          "name": "transaction_count",
+          "field": "id",
+          "aggregation": "count",
+          "format": "number",
+          "description": "Number of transactions"
+        },
+        {
+          "name": "unique_customers",
+          "field": "customer_id",
+          "aggregation": "distinct_count",
+          "format": "number",
+          "description": "Number of unique customers"
+        }
+      ],
+      "timeGrain": "day"
+    },
+    {
+      "name": "inventory",
+      "factTable": "fact_inventory",
+      "description": "Inventory levels and movements",
+      "dimensions": [
+        {
+          "name": "warehouse",
+          "field": "warehouse_id",
+          "dataType": "string",
+          "description": "Warehouse location"
+        },
+        {
+          "name": "product",
+          "field": "product_id",
+          "dataType": "string",
+          "description": "Product identifier"
+        },
+        {
+          "name": "date",
+          "field": "snapshot_date",
+          "dataType": "date",
+          "description": "Snapshot date"
+        }
+      ],
+      "measures": [
+        {
+          "name": "stock_level",
+          "field": "quantity_on_hand",
+          "aggregation": "sum",
+          "format": "number",
+          "description": "Current stock level"
+        },
+        {
+          "name": "stock_value",
+          "field": "inventory_value",
+          "aggregation": "sum",
+          "format": "currency",
+          "description": "Inventory value"
+        }
+      ]
+    }
+  ],
+  "dashboards": [
+    {
+      "name": "Executive Dashboard",
+      "description": "High-level business metrics",
+      "layout": {
+        "type": "grid",
+        "columns": 12,
+        "gap": 16
+      },
+      "filters": [
+        {
+          "field": "region",
+          "label": "Region",
+          "type": "select",
+          "values": ["North", "South", "East", "West"]
+        },
+        {
+          "field": "sale_date",
+          "label": "Date Range",
+          "type": "date",
+          "defaultValue": "last_30_days"
+        }
+      ],
+      "widgets": [
+        {
+          "type": "metric",
+          "config": {
+            "title": "Total Revenue",
+            "query": {
+              "cube": "sales",
+              "dimensions": [],
+              "measures": ["total_revenue"]
+            },
+            "format": "currency",
+            "comparison": {
+              "label": "vs Last Month",
+              "trend": "up"
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "type": "metric",
+          "config": {
+            "title": "Average Order Value",
+            "query": {
+              "cube": "sales",
+              "dimensions": [],
+              "measures": ["avg_order_value"]
+            },
+            "format": "currency"
+          },
+          "position": {
+            "x": 3,
+            "y": 0,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "type": "chart",
+          "query": {
+            "cube": "sales",
+            "dimensions": ["region"],
+            "measures": ["total_revenue"],
+            "orderBy": [{"field": "total_revenue", "direction": "desc"}]
+          },
+          "config": {
+            "type": "bar",
+            "title": "Revenue by Region",
+            "colors": "blue",
+            "xAxis": {"label": "Region"},
+            "yAxis": {"label": "Revenue"}
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 6,
+            "height": 4
+          }
+        },
+        {
+          "type": "chart",
+          "query": {
+            "cube": "sales",
+            "dimensions": ["product_category"],
+            "measures": ["total_revenue"]
+          },
+          "config": {
+            "type": "pie",
+            "title": "Revenue by Category",
+            "colors": "rainbow"
+          },
+          "position": {
+            "x": 6,
+            "y": 2,
+            "width": 6,
+            "height": 4
+          }
+        }
+      ]
+    }
+  ],
+  "alerts": [
+    {
+      "name": "Low Inventory Alert",
+      "description": "Alert when inventory falls below threshold",
+      "query": {
+        "cube": "inventory",
+        "dimensions": ["product"],
+        "measures": ["stock_level"]
+      },
+      "condition": {
+        "field": "stock_level",
+        "operator": "lt",
+        "threshold": 100
+      },
+      "frequency": "hourly",
+      "enabled": true,
+      "recipients": ["warehouse@company.com", "operations@company.com"]
+    },
+    {
+      "name": "High Revenue Alert",
+      "description": "Alert when daily revenue exceeds target",
+      "query": {
+        "cube": "sales",
+        "dimensions": [],
+        "measures": ["total_revenue"],
+        "timeRange": {"field": "sale_date", "period": "today"}
+      },
+      "condition": {
+        "field": "total_revenue",
+        "operator": "gt",
+        "threshold": 50000
+      },
+      "frequency": "realtime",
+      "enabled": true,
+      "recipients": ["sales@company.com", "executives@company.com"]
+    }
+  ],
+  "scheduledReports": [
+    {
+      "name": "Daily Sales Report",
+      "description": "Daily summary of sales metrics",
+      "dashboard": "Executive Dashboard",
+      "schedule": "0 8 * * *",
+      "format": "pdf",
+      "recipients": ["team@company.com"]
+    }
+  ]
+}
