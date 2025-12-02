@@ -1,0 +1,26 @@
+{
+  "name": "Test Dashboard",
+  "layout": {
+    "type": "grid",
+    "columns": 12
+  },
+  "widgets": [
+    {
+      "type": "chart",
+      "config": {
+        "type": "bar",
+        "title": "Test"
+      },
+      "position": {
+        "x": 0,
+        "y": 0,
+        "width": 6,
+        "height": 4
+      },
+      "id": "1764668439536-uelact8en"
+    }
+  ],
+  "id": "1764668439531-5zigi06dp",
+  "createdAt": "2025-12-02T09:40:39.531Z",
+  "updatedAt": "2025-12-02T09:40:39.536Z"
+}

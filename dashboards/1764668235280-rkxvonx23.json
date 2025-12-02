@@ -1,0 +1,26 @@
+{
+  "name": "Test Dashboard",
+  "layout": {
+    "type": "grid",
+    "columns": 12
+  },
+  "widgets": [
+    {
+      "type": "chart",
+      "config": {
+        "type": "bar",
+        "title": "Test"
+      },
+      "position": {
+        "x": 0,
+        "y": 0,
+        "width": 6,
+        "height": 4
+      },
+      "id": "1764668235281-0qy9x26xk"
+    }
+  ],
+  "id": "1764668235280-rkxvonx23",
+  "createdAt": "2025-12-02T09:37:15.280Z",
+  "updatedAt": "2025-12-02T09:37:15.281Z"
+}

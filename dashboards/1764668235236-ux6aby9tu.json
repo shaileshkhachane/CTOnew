@@ -1,0 +1,12 @@
+{
+  "name": "Test Dashboard",
+  "description": "Test",
+  "layout": {
+    "type": "grid",
+    "columns": 12
+  },
+  "widgets": [],
+  "id": "1764668235236-ux6aby9tu",
+  "createdAt": "2025-12-02T09:37:15.236Z",
+  "updatedAt": "2025-12-02T09:37:15.236Z"
+}

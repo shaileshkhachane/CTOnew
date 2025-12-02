@@ -23,6 +23,12 @@ export class ChartGenerator {
         return this.generateScatterChart(result, config);
       case 'heatmap':
         return this.generateHeatmapData(result, config);
+      case 'gauge':
+        return this.generateGaugeData(result, config);
+      case 'treemap':
+        return this.generateTreemapData(result, config);
+      case 'funnel':
+        return this.generateFunnelData(result, config);
       default:
         return this.generateCategoricalChart(result, config);
     }
@@ -138,6 +144,83 @@ export class ChartGenerator {
         data: matrix[index],
         backgroundColor: this.getColors(config.colors, yValues.length)[index],
       })),
+    };
+  }
+
+  private generateGaugeData(result: QueryResult, config: ChartConfig): ChartData {
+    // Gauge shows a single value (typically from aggregation)
+    if (result.data.length === 0 || result.measures.length === 0) {
+      return { labels: [], datasets: [] };
+    }
+
+    const measure = result.measures[0];
+    const value = Number(result.data[0][measure]) || 0;
+    const colors = this.getColors(config.colors, 1);
+
+    return {
+      labels: [measure],
+      datasets: [{
+        label: measure,
+        data: [value],
+        backgroundColor: colors[0],
+        borderColor: colors[0],
+        borderWidth: 2,
+      }],
+    };
+  }
+
+  private generateTreemapData(result: QueryResult, config: ChartConfig): ChartData {
+    // Treemap shows hierarchical data - dimensions represent hierarchy levels
+    if (result.data.length === 0 || result.dimensions.length === 0) {
+      return { labels: [], datasets: [] };
+    }
+
+    const dimension = result.dimensions[0];
+    const measure = result.measures[0];
+    
+    const labels = result.data.map(row => String(row[dimension]));
+    const data = result.data.map(row => Number(row[measure]) || 0);
+    const colors = this.getColors(config.colors, data.length);
+
+    return {
+      labels,
+      datasets: [{
+        label: measure,
+        data,
+        backgroundColor: colors,
+        borderColor: '#ffffff',
+        borderWidth: 2,
+      }],
+    };
+  }
+
+  private generateFunnelData(result: QueryResult, config: ChartConfig): ChartData {
+    // Funnel chart shows conversion/progression through stages
+    if (result.data.length === 0) {
+      return { labels: [], datasets: [] };
+    }
+
+    const dimension = result.dimensions[0];
+    const measure = result.measures[0];
+    
+    // Sort data by measure value descending (typical funnel order)
+    const sortedData = [...result.data].sort((a, b) => 
+      (Number(b[measure]) || 0) - (Number(a[measure]) || 0)
+    );
+
+    const labels = sortedData.map(row => String(row[dimension]));
+    const data = sortedData.map(row => Number(row[measure]) || 0);
+    const colors = this.getColors(config.colors, data.length);
+
+    return {
+      labels,
+      datasets: [{
+        label: measure,
+        data,
+        backgroundColor: colors,
+        borderColor: '#ffffff',
+        borderWidth: 2,
+      }],
     };
   }
 

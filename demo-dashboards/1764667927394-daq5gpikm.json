@@ -1,0 +1,58 @@
+{
+  "name": "Sales Performance Dashboard",
+  "description": "Overview of sales metrics and trends",
+  "layout": {
+    "type": "grid",
+    "columns": 12,
+    "gap": 16
+  },
+  "widgets": [
+    {
+      "type": "chart",
+      "query": {
+        "cube": "sales",
+        "dimensions": [
+          "region"
+        ],
+        "measures": [
+          "total_amount",
+          "transaction_count"
+        ],
+        "orderBy": [
+          {
+            "field": "total_amount",
+            "direction": "desc"
+          }
+        ]
+      },
+      "config": {
+        "type": "bar",
+        "title": "Sales by Region",
+        "colors": "blue"
+      },
+      "position": {
+        "x": 0,
+        "y": 0,
+        "width": 6,
+        "height": 4
+      }
+    },
+    {
+      "type": "metric",
+      "config": {
+        "title": "Total Revenue",
+        "value": 558080,
+        "format": "currency"
+      },
+      "position": {
+        "x": 6,
+        "y": 0,
+        "width": 3,
+        "height": 2
+      }
+    }
+  ],
+  "id": "1764667927394-daq5gpikm",
+  "createdAt": "2025-12-02T09:32:07.394Z",
+  "updatedAt": "2025-12-02T09:32:07.394Z"
+}

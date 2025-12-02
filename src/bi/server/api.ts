@@ -56,6 +56,17 @@ export function createAPIRouter(platform: BIPlatform): Router {
   router.post('/query', async (req: Request, res: Response) => {
     try {
       const query: OLAPQuery = req.body;
+      
+      // Validate required fields
+      if (!query.cube) {
+        res.status(400).json({ error: 'Missing required field: cube' });
+        return;
+      }
+      if (!query.dimensions && !query.measures) {
+        res.status(400).json({ error: 'At least one dimension or measure is required' });
+        return;
+      }
+      
       const result = await platform.executeQuery(query);
       res.json(result);
     } catch (error: any) {
@@ -95,6 +106,17 @@ export function createAPIRouter(platform: BIPlatform): Router {
   router.post('/visualize/chart', async (req: Request, res: Response) => {
     try {
       const { query, config }: { query: OLAPQuery; config: ChartConfig } = req.body;
+      
+      // Validate required fields
+      if (!query) {
+        res.status(400).json({ error: 'Missing required field: query' });
+        return;
+      }
+      if (!config || !config.type) {
+        res.status(400).json({ error: 'Missing required field: config.type' });
+        return;
+      }
+      
       const result = await platform.executeQuery(query);
       const chart = platform.generateChart(result, config);
       res.json({ chart, result });
@@ -154,7 +176,19 @@ export function createAPIRouter(platform: BIPlatform): Router {
 
   router.post('/dashboards', async (req: Request, res: Response) => {
     try {
-      const dashboard = await platform.createDashboard(req.body);
+      const dashboardData = req.body;
+      
+      // Validate required fields
+      if (!dashboardData.name) {
+        res.status(400).json({ error: 'Missing required field: name' });
+        return;
+      }
+      if (!dashboardData.layout) {
+        res.status(400).json({ error: 'Missing required field: layout' });
+        return;
+      }
+      
+      const dashboard = await platform.createDashboard(dashboardData);
       res.status(201).json(dashboard);
     } catch (error: any) {
       res.status(500).json({ error: error.message });
