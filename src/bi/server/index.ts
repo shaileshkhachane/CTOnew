@@ -237,6 +237,33 @@ curl -X POST http://localhost:${PORT}/api/visualize/chart \\
   });
 
   console.log(`[Server] WebSocket server running on ws://localhost:${WS_PORT}`);
+
+  // Graceful shutdown
+  const shutdown = async () => {
+    console.log('[Server] Shutting down gracefully...');
+    
+    // Close WebSocket connections
+    wss.clients.forEach((client) => {
+      client.close();
+    });
+    wss.close();
+    
+    // Close HTTP server
+    await new Promise<void>((resolve) => {
+      httpServer.close(() => {
+        console.log('[Server] HTTP server closed');
+        resolve();
+      });
+    });
+    
+    console.log('[Server] Shutdown complete');
+    process.exit(0);
+  };
+
+  process.on('SIGTERM', shutdown);
+  process.on('SIGINT', shutdown);
+
+  return { httpServer, wss, platform };
 }
 
 async function loadSampleData(platform: BIPlatform): Promise<void> {
